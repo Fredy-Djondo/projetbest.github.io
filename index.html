@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Carte SIG Strasbourg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body>
+  <div id="indicatorEditorSidebar" class="editor-sidebar">
+    <h2>Simulation des indicateurs</h2>
+    <button id="closeIndicatorEditorSidebar" class="close-btn">Fermer</button>
+    <div id="indicatorEditorContent"></div>
+    <button id="resetSimulation">Réinitialiser</button>
+  </div>
+
+  <div id="map-container">
+    <button id="openSimulationBtn">SIMULATION DES INDICATEURS</button>
+    <div id="map"></div>
+  </div>
+
+  <div id="sidebar" style="display:none;">
+    <button id="closeSidebar">Fermer</button>
+    <button id="resetButton" class="reset-btn">🔄 Réinitialiser la sélection</button>
+
+    <canvas id="radarChart" width="400" height="400"></canvas>
+
+    <div id="subRadarContainer" style="display:none; margin-top:20px;">
+      <h3 id="subRadarTitle"></h3>
+      <canvas id="radarSubChart" width="300" height="300"></canvas>
+      <div id="indicatorListContainer">
+        <h4>Indicateurs</h4>
+        <ul id="indicatorList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Légende principale (toujours visible) -->
+  <div id="mainLegend" class="map-legend">
+    <h4>Légende initiale</h4>
+    <h5>Score global</h5>
+    <div><i style="background:#1a9850"></i> > 60</div>
+    <div><i style="background:#66bd63"></i> 54–60</div>
+    <div><i style="background:#fee08b"></i> 50–54</div>
+    <div><i style="background:#f46d43"></i> 48–50</div>
+    <div><i style="background:#d73027"></i> ≤ 48</div>
+  </div>
+
+  <!-- Légende simulation (affichée uniquement avec la sidebar de gauche) -->
+  <div id="simulationLegend" class="map-legend" style="display: none;">
+    <h4>Légende de la simulation</h4>
+    <h5>Score global</h5>
+    <div><i style="background:#344E41"></i> > 60</div>
+    <div><i style="background:#3A5A40"></i> 54–60</div>
+    <div><i style="background:#588157"></i> 50–54</div>
+    <div><i style="background:#A3B18A"></i> 48–50</div>
+    <div><i style="background:#DAD7CD"></i> ≤ 48</div>
+  </div>
+
+  
+  <div id="simulatedScoreBubble" class="score-bubble" style="display:none;"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script src="indicateurs.js"></script>
+</body>
+
+</html>
